@@ -1,0 +1,152 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const contactDetails = [
+  {
+    icon: 'email',
+    label: 'Email',
+    value: 'igem@admin.iitd.ac.in',
+    href: 'mailto:igem@admin.iitd.ac.in',
+  },
+  {
+    icon: 'location',
+    label: 'Address',
+    value: 'Room 139, Block I, IIT Delhi\nHauz Khas, New Delhi — 110016',
+    href: 'https://maps.google.com/?q=IIT+Delhi+Hauz+Khas+New+Delhi',
+  },
+  {
+    icon: 'instagram',
+    label: 'Instagram',
+    value: '@igem_iitd',
+    href: 'https://www.instagram.com/igem_iitd',
+  },
+  {
+    icon: 'linkedin',
+    label: 'LinkedIn',
+    value: 'iGEM IIT Delhi',
+    href: 'https://www.linkedin.com/company/igemiitdelhi',
+  },
+];
+---
+
+<BaseLayout title="Contact" description="Get in touch with iGEM IIT Delhi — for recruitment, sponsorships, collaborations, or general queries.">
+
+  <!-- Hero -->
+  <section class="relative py-24 px-4 text-center overflow-hidden">
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
+      <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[40rem] h-[20rem] rounded-full bg-green-400/10 blur-3xl"></div>
+    </div>
+    <div class="animate-fade-in-up max-w-3xl mx-auto">
+      <span class="font-mono text-xs text-green-400 tracking-widest uppercase mb-4 block">Get in Touch</span>
+      <h1 class="font-sans font-bold text-5xl sm:text-6xl text-[var(--text-primary)] mb-6 leading-tight">
+        Contact Us
+      </h1>
+      <p class="text-lg text-[var(--text-secondary)] leading-relaxed">
+        Whether you want to join the team, sponsor our work, collaborate on research, or just say hello — we'd love to hear from you.
+      </p>
+    </div>
+  </section>
+
+
+  <!-- Main content -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-24">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+
+      <!-- Contact details -->
+      <div class="js-fade-in flex flex-col gap-5">
+        <h2 class="font-sans font-bold text-2xl text-[var(--text-primary)] mb-2">Find Us</h2>
+
+        {contactDetails.map(detail => (
+          <a
+            href={detail.href}
+            target={detail.href.startsWith('mailto') ? '_self' : '_blank'}
+            rel="noopener noreferrer"
+            class="group flex items-start gap-4 p-5 rounded-2xl border border-[var(--border)] bg-[var(--bg-card)] hover:border-teal-400/40 hover:-translate-y-0.5 transition-all"
+          >
+            <!-- Icon -->
+            <div class="shrink-0 w-10 h-10 rounded-xl bg-teal-400/10 flex items-center justify-center text-teal-400 group-hover:bg-teal-400/20 transition-colors">
+              {detail.icon === 'email' && (
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+              )}
+              {detail.icon === 'location' && (
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+              )}
+              {detail.icon === 'instagram' && (
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                </svg>
+              )}
+              {detail.icon === 'linkedin' && (
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                </svg>
+              )}
+            </div>
+
+            <!-- Text -->
+            <div>
+              <p class="text-xs font-mono text-[var(--text-secondary)] mb-0.5">{detail.label}</p>
+              <p class="font-sans font-medium text-[var(--text-primary)] whitespace-pre-line group-hover:text-teal-400 transition-colors">
+                {detail.value}
+              </p>
+            </div>
+          </a>
+        ))}
+      </div>
+
+
+      <!-- Recruitment info -->
+      <div class="js-fade-in flex flex-col gap-6">
+        <h2 class="font-sans font-bold text-2xl text-[var(--text-primary)] mb-2">Join the Team</h2>
+
+        <p class="text-[var(--text-secondary)] leading-relaxed">
+          iGEM IIT Delhi recruits new members every year. We welcome students from <strong class="text-[var(--text-primary)]">all departments and disciplines</strong> — you don't need a biology background to contribute.
+        </p>
+
+        <div class="flex flex-col gap-4">
+          {[
+            { role: 'Wet Lab', desc: 'Bench work, experiments, molecular biology — pipettes and petri dishes.', color: 'text-teal-400 bg-teal-400/10' },
+            { role: 'Dry Lab', desc: 'Computational modelling, bioinformatics, data analysis, simulations.', color: 'text-green-400 bg-green-400/10' },
+            { role: 'Human Practices', desc: 'Stakeholder engagement, policy, sustainability, outreach, inclusivity.', color: 'text-orange-400 bg-orange-400/10' },
+            { role: 'Fundraising & Outreach', desc: 'Sponsorships, communications, social media, event organisation.', color: 'text-yellow-400 bg-yellow-400/10' },
+          ].map(item => (
+            <div class="flex items-start gap-4 p-4 rounded-xl border border-[var(--border)] bg-[var(--bg-card)]">
+              <span class={`shrink-0 font-mono text-xs px-2 py-1 rounded-md ${item.color}`}>{item.role}</span>
+              <p class="text-sm text-[var(--text-secondary)] leading-relaxed">{item.desc}</p>
+            </div>
+          ))}
+        </div>
+
+        <div class="mt-2 p-5 rounded-2xl border border-teal-400/20 bg-teal-400/5">
+          <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
+            <strong class="text-teal-400">How to apply:</strong> Send us an email at{' '}
+            <a href="mailto:igem@admin.iitd.ac.in" class="text-teal-400 hover:underline">igem@admin.iitd.ac.in</a>{' '}
+            with your name, department, year, and a brief note on why you want to join and what you'd bring to the team.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</BaseLayout>
+
+<script>
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('animate-fade-in-up');
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.1 }
+  );
+  document.querySelectorAll('.js-fade-in').forEach((el) => observer.observe(el));
+</script>

@@ -1,0 +1,151 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+interface TeamMember {
+  name: string; role: string; category: 'lead' | 'member' | 'faculty';
+  photo: string; department?: string; linkedin?: string; bio?: string; order: number;
+}
+
+const files = import.meta.glob<TeamMember>('../content/team/*.json', { eager: true });
+const allMembers = Object.values(files) as TeamMember[];
+
+const leads   = allMembers.filter(m => m.category === 'lead')   .sort((a, b) => a.order - b.order);
+const members = allMembers.filter(m => m.category === 'member') .sort((a, b) => a.order - b.order);
+const faculty = allMembers.filter(m => m.category === 'faculty').sort((a, b) => a.order - b.order);
+---
+
+<BaseLayout title="Team" description="Meet the iGEM IIT Delhi 2025 team — leads, members, PI, and instructors behind the EnzyCaps project.">
+
+  <!-- Page hero -->
+  <section class="relative py-24 px-4 text-center overflow-hidden">
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
+      <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[40rem] h-[20rem] rounded-full bg-green-400/10 blur-3xl"></div>
+    </div>
+    <div class="animate-fade-in-up max-w-3xl mx-auto">
+      <span class="font-mono text-xs text-green-400 tracking-widest uppercase mb-4 block">2025 Team</span>
+      <h1 class="font-sans font-bold text-5xl sm:text-6xl text-[var(--text-primary)] mb-6 leading-tight">
+        Meet the Team
+      </h1>
+      <p class="text-lg text-[var(--text-secondary)] leading-relaxed">
+        19 students, one goal — taking EnzyCaps to the Grand Jamboree in Paris.
+      </p>
+    </div>
+  </section>
+
+
+  <!-- Faculty / PI -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+    <h2 class="js-fade-in font-sans font-bold text-2xl text-[var(--text-primary)] mb-8 flex items-center gap-3">
+      <span class="inline-block w-1 h-6 bg-teal-400 rounded-full"></span>
+      Faculty &amp; Advisors
+    </h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {faculty.map((member) => (
+        <div class="js-fade-in group flex items-center gap-5 p-5 rounded-2xl border border-[var(--border)] bg-[var(--bg-card)] hover:border-teal-400/40 transition-colors">
+          <img
+            src={member.photo}
+            alt={member.name}
+            class="w-20 h-20 rounded-full object-cover object-top shrink-0 ring-2 ring-[var(--border)] group-hover:ring-teal-400/40 transition-all"
+            loading="lazy"
+          />
+          <div>
+            <h3 class="font-sans font-semibold text-[var(--text-primary)]">{member.name}</h3>
+            <p class="text-sm text-teal-400 font-mono mt-0.5">{member.role}</p>
+            {member.department && (
+              <p class="text-xs text-[var(--text-secondary)] mt-1">{member.department}</p>
+            )}
+            {member.bio && (
+              <p class="text-xs text-[var(--text-secondary)] mt-2 leading-relaxed">{member.bio}</p>
+            )}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+
+  <!-- Team Leads -->
+  <section class="bg-[var(--bg-card)] border-y border-[var(--border)]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <h2 class="js-fade-in font-sans font-bold text-2xl text-[var(--text-primary)] mb-8 flex items-center gap-3">
+        <span class="inline-block w-1 h-6 bg-orange-400 rounded-full"></span>
+        Team Leads
+      </h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {leads.map((member) => (
+          <div class="js-fade-in group flex flex-col items-center text-center gap-4 p-6 rounded-2xl border border-[var(--border)] bg-[var(--bg)] hover:border-orange-400/40 hover:-translate-y-1 transition-all">
+            <img
+              src={member.photo}
+              alt={member.name}
+              class="w-28 h-28 rounded-full object-cover object-top ring-2 ring-[var(--border)] group-hover:ring-orange-400/40 transition-all"
+              loading="lazy"
+            />
+            <div>
+              <h3 class="font-sans font-semibold text-[var(--text-primary)]">{member.name}</h3>
+              <p class="text-sm text-orange-400 font-mono mt-0.5">{member.role}</p>
+              {member.department && (
+                <p class="text-xs text-[var(--text-secondary)] mt-1">{member.department}</p>
+              )}
+            </div>
+            {member.bio && (
+              <p class="text-xs text-[var(--text-secondary)] leading-relaxed">{member.bio}</p>
+            )}
+            {member.linkedin && (
+              <a
+                href={member.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-xs text-teal-400 hover:underline font-mono"
+              >
+                LinkedIn →
+              </a>
+            )}
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Team Members -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <h2 class="js-fade-in font-sans font-bold text-2xl text-[var(--text-primary)] mb-8 flex items-center gap-3">
+      <span class="inline-block w-1 h-6 bg-green-400 rounded-full"></span>
+      Members
+    </h2>
+    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-5">
+      {members.map((member) => (
+        <div class="js-fade-in group flex flex-col items-center text-center gap-3 p-4 rounded-2xl border border-[var(--border)] bg-[var(--bg-card)] hover:border-green-400/40 hover:-translate-y-1 transition-all">
+          <img
+            src={member.photo}
+            alt={member.name}
+            class="w-20 h-20 rounded-full object-cover object-top ring-2 ring-[var(--border)] group-hover:ring-green-400/40 transition-all"
+            loading="lazy"
+          />
+          <div>
+            <h3 class="font-sans font-semibold text-sm text-[var(--text-primary)]">{member.name}</h3>
+            {member.department && (
+              <p class="text-xs text-[var(--text-secondary)] mt-0.5">{member.department}</p>
+            )}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+</BaseLayout>
+
+<script>
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('animate-fade-in-up');
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.1 }
+  );
+  document.querySelectorAll('.js-fade-in').forEach((el) => observer.observe(el));
+</script>

@@ -1,0 +1,296 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const highlights = [
+  {
+    icon: '⬡',
+    title: 'Bacterial Microcompartments',
+    body: 'Protein-built organelles (BMC-H, BMC-T, BMC-P) that compartmentalise enzymes inside a selectively permeable protein shell, boosting metabolic efficiency and protecting enzymes from degradation.',
+  },
+  {
+    icon: '🧬',
+    title: 'Bidirectional Native Promoter',
+    body: 'A native bidirectional promoter from Gordonia phthalatica QH-11 cloned into pJJ16, driving simultaneous expression of GFP and mCherry — confirmed active via fluorimetry assay.',
+  },
+  {
+    icon: '🔗',
+    title: 'Peptide Tagging System',
+    body: 'Papain, Trypsin, and TAKA-Amylase genes fused with encapsulation peptide sequences and cloned under T7 promoter in pET29b vectors, directing each enzyme into the BMC shell.',
+  },
+  {
+    icon: '🦠',
+    title: 'Dual Host Strategy',
+    body: 'E. coli DH5α for cloning & plasmid maintenance; E. coli Shuffle for protein expression — chosen for its ability to support disulfide bond formation required by Papain and Trypsin.',
+  },
+];
+
+const timeline = [
+  { phase: 'Design', desc: 'Identified BMC shell proteins (BMC-H, T, P) from Gordonia phthalatica. Designed encapsulation peptide fusions for Papain, Trypsin, and TAKA-Amylase. Built synthetic promoter by replacing the −10 box of a pH-inducible promoter with the lac promoter −10 sequence.' },
+  { phase: 'Build',  desc: 'Amplified and cloned the 261 bp Gordonia promoter into pJJ16. Cloned enzyme genes (outsourced) into pET29b vectors. Verified by restriction digestion with NdeI and XhoI. Transformed into E. coli DH5α and confirmed via colony PCR.' },
+  { phase: 'Test',   desc: 'Fluorimetry assay confirmed bidirectional promoter activity (mCherry SFI: 251.52 vs control 6.07). SDS-PAGE confirmed Papain (41.33 kDa), Trypsin (30.44 kDa), and Amylase (54.8 kDa) expression at multiple IPTG concentrations. α-Amylase DNS assay validated catalytic activity (0.501 mM maltose produced). Skimmed milk assay confirmed Trypsin and Papain functional activity via clearance zones.' },
+  { phase: 'Learn',  desc: 'Low transformation efficiency improved with freshly prepared competent cells. Inconsistent digestion patterns resolved by standardising enzyme amounts. Switched to E. coli Shuffle for Trypsin due to weak expression — activity confirmed despite faint SDS-PAGE bands, showing enzyme folding is more critical than band intensity.' },
+];
+---
+
+<BaseLayout
+  title="EnzyCaps — 2025 Project"
+  description="EnzyCaps engineers Bacterial Microcompartments as living nano-factories for sustainable digestive enzyme production. iGEM IIT Delhi 2025."
+>
+
+  <!-- Hero -->
+  <section class="relative py-24 px-4 overflow-hidden">
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
+      <div class="absolute top-0 right-0 w-[35rem] h-[35rem] rounded-full bg-orange-400/10 blur-3xl"></div>
+      <div class="absolute bottom-0 left-0 w-[30rem] h-[30rem] rounded-full bg-teal-400/10 blur-3xl"></div>
+    </div>
+
+    <div class="max-w-4xl mx-auto text-center animate-fade-in-up">
+      <span class="inline-flex items-center gap-2 font-mono text-sm text-orange-400 bg-orange-400/10 border border-orange-400/20 px-4 py-1.5 rounded-full tracking-wider mb-6">
+        <span class="w-2 h-2 rounded-full bg-orange-400 animate-pulse inline-block"></span>
+        iGEM IIT Delhi · 2025 · Silver Medal
+      </span>
+      <h1 class="font-sans font-bold text-6xl sm:text-7xl text-[var(--text-primary)] mb-4">
+        EnzyCaps
+      </h1>
+      <p class="text-xl text-teal-400 font-mono mb-6">Bacterial Microcompartments as Living Nano-Factories</p>
+      <p class="text-lg text-[var(--text-secondary)] leading-relaxed max-w-2xl mx-auto">
+        A probiotic solution that engineers bacteria to continuously produce digestive enzymes inside protein nano-reactors — addressing digestive health disorders affecting hundreds of millions worldwide.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-4 justify-center">
+        <a
+          href="https://2025.igem.wiki/iit-d/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-6 py-3 rounded-lg bg-orange-400 text-bio-950 font-sans font-semibold hover:bg-orange-500 transition-all hover:-translate-y-0.5"
+        >
+          Read the Full Wiki
+        </a>
+        <a
+          href="/team"
+          class="px-6 py-3 rounded-lg border border-[var(--border)] text-[var(--text-primary)] font-sans font-semibold hover:border-teal-400 hover:text-teal-400 transition-all hover:-translate-y-0.5"
+        >
+          Meet the Team
+        </a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Problem -->
+  <section class="bg-[var(--bg-card)] border-y border-[var(--border)]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+        <div class="js-fade-in">
+          <span class="font-mono text-xs text-red-400 tracking-widest uppercase mb-3 block">The Problem</span>
+          <h2 class="font-sans font-bold text-4xl text-[var(--text-primary)] mb-6 leading-tight">
+            Digestive Health at Scale
+          </h2>
+          <div class="flex flex-col gap-4 text-[var(--text-secondary)] leading-relaxed">
+            <p>
+              Digestive enzyme deficiencies affect hundreds of millions of people globally, contributing to conditions like lactose intolerance, exocrine pancreatic insufficiency, and chronic gut disorders.
+            </p>
+            <p>
+              Current enzyme supplements are derived from <strong class="text-[var(--text-primary)]">plant and animal sources</strong> — making them vulnerable to supply chain disruptions, allergenicity issues, and environmental constraints. Production is costly, batch-dependent, and difficult to scale.
+            </p>
+            <p>
+              There is a need for a sustainable, scalable, and reliable source of therapeutic digestive enzymes.
+            </p>
+          </div>
+        </div>
+        <div class="js-fade-in grid grid-cols-2 gap-4">
+          {[
+            { stat: '66%',    desc: 'of survey respondents experience digestive discomfort weekly or monthly' },
+            { stat: '92%',    desc: 'aware of biomanufactured products — showing consumer readiness' },
+            { stat: '78%',    desc: 'willing to use biomanufactured digestive supplements' },
+            { stat: '~500M',  desc: 'people globally affected by digestive enzyme deficiencies' },
+          ].map(item => (
+            <div class="p-5 rounded-2xl border border-[var(--border)] bg-[var(--bg)] text-center">
+              <div class="font-mono font-bold text-2xl text-orange-400 mb-1">{item.stat}</div>
+              <div class="text-xs text-[var(--text-secondary)] leading-relaxed">{item.desc}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Solution -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
+    <div class="js-fade-in text-center mb-14">
+      <span class="font-mono text-xs text-teal-400 tracking-widest uppercase mb-3 block">Our Solution</span>
+      <h2 class="font-sans font-bold text-4xl text-[var(--text-primary)] max-w-2xl mx-auto leading-tight">
+        Living Micro-Factories Inside Your Gut
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+      <!-- SVG diagram -->
+      <div class="js-fade-in flex flex-col items-center gap-6">
+        <div class="rounded-2xl border border-[var(--border)] bg-gradient-to-br from-teal-400/5 to-green-400/5 p-10 w-full flex flex-col items-center">
+          <svg viewBox="0 0 280 220" class="w-full max-w-xs" xmlns="http://www.w3.org/2000/svg">
+            <!-- E. coli cell -->
+            <ellipse cx="140" cy="110" rx="125" ry="90" fill="none" stroke="#2ec4b6" stroke-width="2" stroke-dasharray="8 4" opacity="0.5"/>
+            <text x="18" y="55" font-size="9" fill="#2ec4b6" font-family="monospace" opacity="0.7">E. coli</text>
+
+            <!-- BMC 1 -->
+            <circle cx="100" cy="100" r="38" fill="none" stroke="#06d6a0" stroke-width="2"/>
+            <circle cx="88"  cy="93"  r="6"  fill="#f7931e" opacity="0.9"/>
+            <circle cx="112" cy="93"  r="6"  fill="#f7931e" opacity="0.9"/>
+            <circle cx="100" cy="112" r="6"  fill="#f7931e" opacity="0.9"/>
+            <line x1="88"  y1="87" x2="85"  y2="77" stroke="#06d6a0" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="112" y1="87" x2="115" y2="77" stroke="#06d6a0" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="100" y1="118" x2="100" y2="128" stroke="#06d6a0" stroke-width="1.5" stroke-linecap="round"/>
+            <text x="70" y="148" font-size="8" fill="#06d6a0" font-family="monospace">BMC</text>
+
+            <!-- BMC 2 (smaller, background) -->
+            <circle cx="185" cy="115" r="28" fill="none" stroke="#06d6a0" stroke-width="1.5" opacity="0.6"/>
+            <circle cx="176" cy="110" r="5" fill="#f7931e" opacity="0.6"/>
+            <circle cx="194" cy="110" r="5" fill="#f7931e" opacity="0.6"/>
+            <circle cx="185" cy="124" r="5" fill="#f7931e" opacity="0.6"/>
+            <text x="161" y="151" font-size="8" fill="#06d6a0" font-family="monospace" opacity="0.7">BMC</text>
+
+            <!-- Labels -->
+            <circle cx="222" cy="72" r="5" fill="#f7931e"/>
+            <text x="230" y="76" font-size="8" fill="#f7931e" font-family="monospace">Enzyme</text>
+            <line x1="222" y1="88" x2="222" y2="86" stroke="#06d6a0" stroke-width="1.5"/>
+            <text x="210" y="100" font-size="8" fill="#06d6a0" font-family="monospace">Peptide tag</text>
+          </svg>
+          <p class="text-xs font-mono text-[var(--text-secondary)] text-center mt-2">
+            Digestive enzymes (orange) encapsulated inside BMC protein shells (green) within E. coli
+          </p>
+        </div>
+      </div>
+
+      <!-- Text -->
+      <div class="js-fade-in flex flex-col gap-5 text-[var(--text-secondary)] leading-relaxed">
+        <p>
+          EnzyCaps engineers <strong class="text-[var(--text-primary)]">E. coli</strong> to produce Bacterial Microcompartments (BMCs) — self-assembling protein shells sourced from <em>Gordonia phthalatica</em> QH-11 that encapsulate digestive enzymes inside a selectively permeable nano-reactor.
+        </p>
+        <p>
+          Three key digestive enzymes are targeted: <strong class="text-[var(--text-primary)]">Papain</strong> (a cysteine protease), <strong class="text-[var(--text-primary)]">Trypsin</strong> (a serine protease), and <strong class="text-[var(--text-primary)]">TAKA-Amylase</strong> (a starch-digesting enzyme). Each is fused with a short encapsulation peptide and cloned into pET29b vectors, directing them into the BMC protein shell.
+        </p>
+        <p>
+          A <strong class="text-[var(--text-primary)]">bidirectional native promoter</strong> drives simultaneous expression of both shell proteins and cargo enzymes. E. coli Shuffle is used for expression, enabling disulfide bond formation critical for Papain and Trypsin activity.
+        </p>
+        <p>
+          The result: a probiotic that doesn't just survive in the gut — it <em>manufactures</em> what's needed, continuously and sustainably.
+        </p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Key components -->
+  <section class="bg-[var(--bg-card)] border-y border-[var(--border)]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+      <div class="js-fade-in text-center mb-12">
+        <span class="font-mono text-xs text-green-400 tracking-widest uppercase mb-3 block">Technical Design</span>
+        <h2 class="font-sans font-bold text-4xl text-[var(--text-primary)]">Key Components</h2>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {highlights.map((h) => (
+          <div class="js-fade-in p-6 rounded-2xl border border-[var(--border)] bg-[var(--bg)] flex flex-col gap-4 hover:border-teal-400/40 hover:-translate-y-1 transition-all">
+            <span class="text-3xl">{h.icon}</span>
+            <h3 class="font-sans font-semibold text-[var(--text-primary)]">{h.title}</h3>
+            <p class="text-sm text-[var(--text-secondary)] leading-relaxed">{h.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Engineering cycle -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
+    <div class="js-fade-in text-center mb-14">
+      <span class="font-mono text-xs text-orange-400 tracking-widest uppercase mb-3 block">Methodology</span>
+      <h2 class="font-sans font-bold text-4xl text-[var(--text-primary)]">Engineering Cycle</h2>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      {timeline.map((step, i) => (
+        <div class="js-fade-in relative p-6 rounded-2xl border border-[var(--border)] bg-[var(--bg-card)]">
+          <div class="font-mono text-4xl font-bold text-teal-400/20 absolute top-4 right-4 select-none">
+            0{i + 1}
+          </div>
+          <div class="inline-block font-mono text-xs text-teal-400 bg-teal-400/10 px-2 py-0.5 rounded mb-3">
+            {step.phase}
+          </div>
+          <p class="text-sm text-[var(--text-secondary)] leading-relaxed">{step.desc}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+
+  <!-- Cost comparison -->
+  <section class="bg-[var(--bg-card)] border-y border-[var(--border)]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+      <div class="js-fade-in text-center mb-12">
+        <span class="font-mono text-xs text-green-400 tracking-widest uppercase mb-3 block">Impact</span>
+        <h2 class="font-sans font-bold text-4xl text-[var(--text-primary)]">Why It Matters Economically</h2>
+        <p class="text-[var(--text-secondary)] mt-4 max-w-xl mx-auto leading-relaxed">
+          Our dry lab techno-economic analysis shows EnzyCaps can dramatically reduce the cost of producing digestive enzymes at scale.
+        </p>
+      </div>
+      <div class="js-fade-in grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-3xl mx-auto">
+        <div class="flex flex-col items-center text-center p-6 rounded-2xl border border-red-400/20 bg-red-400/5">
+          <span class="font-mono text-xs text-red-400 tracking-widest uppercase mb-3">Conventional</span>
+          <span class="font-mono font-bold text-4xl text-red-400">₹261</span>
+          <span class="text-sm text-[var(--text-secondary)] mt-1">per gram</span>
+          <p class="text-xs text-[var(--text-secondary)] mt-3 leading-relaxed">Animal/plant-sourced enzyme production — high cost, batch-limited, supply-chain fragile.</p>
+        </div>
+        <div class="flex flex-col items-center justify-center text-center p-4">
+          <div class="font-mono text-3xl text-green-400 font-bold">↓ 58%</div>
+          <div class="text-xs text-[var(--text-secondary)] mt-1 font-mono">cost reduction</div>
+          <div class="mt-3 font-mono text-xl text-teal-400 font-bold">~60%</div>
+          <div class="text-xs text-[var(--text-secondary)] font-mono">faster production</div>
+        </div>
+        <div class="flex flex-col items-center text-center p-6 rounded-2xl border border-green-400/20 bg-green-400/5">
+          <span class="font-mono text-xs text-green-400 tracking-widest uppercase mb-3">EnzyCaps</span>
+          <span class="font-mono font-bold text-4xl text-green-400">₹110</span>
+          <span class="text-sm text-[var(--text-secondary)] mt-1">per gram</span>
+          <p class="text-xs text-[var(--text-secondary)] mt-3 leading-relaxed">Microbial fermentation in BMCs — scalable, sustainable, and continuously produced.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- CTA to full wiki -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-24">
+    <div class="js-fade-in rounded-3xl border border-orange-400/20 bg-gradient-to-br from-orange-400/10 via-[var(--bg-card)] to-teal-400/10 p-10 sm:p-16 text-center">
+      <span class="font-mono text-xs text-orange-400 tracking-widest uppercase mb-4 block">Go Deeper</span>
+      <h2 class="font-sans font-bold text-3xl text-[var(--text-primary)] mb-4">
+        Read the Full iGEM Wiki
+      </h2>
+      <p class="text-[var(--text-secondary)] max-w-xl mx-auto mb-8 leading-relaxed">
+        The complete project documentation — wet lab results, dry lab models, notebook, safety, human practices, and more — lives on our official iGEM 2025 wiki.
+      </p>
+      <a
+        href="https://2025.igem.wiki/iit-d/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-block px-8 py-4 rounded-lg bg-gradient-to-r from-orange-400 to-teal-400 text-bio-950 font-sans font-bold hover:shadow-xl hover:shadow-orange-400/20 hover:-translate-y-0.5 transition-all"
+      >
+        Visit 2025.igem.wiki/iit-d
+      </a>
+    </div>
+  </section>
+
+</BaseLayout>
+
+<script>
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('animate-fade-in-up');
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.1 }
+  );
+  document.querySelectorAll('.js-fade-in').forEach((el) => observer.observe(el));
+</script>

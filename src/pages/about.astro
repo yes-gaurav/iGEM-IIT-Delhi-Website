@@ -1,0 +1,229 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const history = [
+  { year: 2010, title: 'Dr. Coli — Insulin Delivery',                         medal: 'bronze', sector: 'Therapeutics' },
+  { year: 2013, title: 'Bio pH Sensor',                                         medal: 'bronze', sector: 'Foundational Advance' },
+  { year: 2014, title: 'Device to Treat Harmful Gaseous Emissions',             medal: 'bronze', sector: 'Bioremediation' },
+  { year: 2015, title: 'Device to Treat Harmful Gaseous Emissions',             medal: 'bronze', sector: 'Bioremediation' },
+  { year: 2016, title: 'Predictable Reconfigurability in Synthetic Circuits',   medal: 'silver', sector: 'Foundational Advance' },
+  { year: 2017, title: 'Basic Logic and Assessment Tool',                        medal: 'none',   sector: 'Foundational Advance' },
+  { year: 2018, title: 'Complex Circuits with Genetic Modification',             medal: 'bronze', sector: 'Foundational Advance' },
+  { year: 2022, title: 'Lead Poisoning Remediation using E. coli',              medal: 'gold',   sector: 'Bioremediation' },
+  { year: 2023, title: 'Biosurfactants for Metal Decontamination',              medal: 'silver', sector: 'Bioremediation' },
+  { year: 2025, title: 'EnzyCaps',                                               medal: 'silver', sector: 'Biomanufacturing' },
+];
+
+const medalColors: Record<string, string> = {
+  gold:   'bg-yellow-400 text-yellow-900',
+  silver: 'bg-slate-300 text-slate-800',
+  bronze: 'bg-orange-400 text-orange-900',
+  none:   'bg-[var(--border)] text-[var(--text-secondary)]',
+};
+
+const medalLabels: Record<string, string> = {
+  gold: 'Gold', silver: 'Silver', bronze: 'Bronze', none: '—',
+};
+---
+
+<BaseLayout title="About" description="Learn about iGEM IIT Delhi — our mission, what iGEM is, and our history at the competition since 2010.">
+
+  <!-- Page hero -->
+  <section class="relative py-24 px-4 text-center overflow-hidden">
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
+      <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[40rem] h-[20rem] rounded-full bg-teal-400/10 blur-3xl"></div>
+    </div>
+    <div class="animate-fade-in-up max-w-3xl mx-auto">
+      <span class="font-mono text-xs text-teal-400 tracking-widest uppercase mb-4 block">About Us</span>
+      <h1 class="font-sans font-bold text-5xl sm:text-6xl text-[var(--text-primary)] mb-6 leading-tight">
+        Who We Are
+      </h1>
+      <p class="text-lg text-[var(--text-secondary)] leading-relaxed">
+        iGEM IIT Delhi is a student-run synthetic biology team at the Indian Institute of Technology Delhi.
+        We design, build, and test biological systems to solve real-world problems — and take them to the world stage.
+      </p>
+    </div>
+  </section>
+
+
+  <!-- Mission -->
+  <section class="bg-[var(--bg-card)] border-y border-[var(--border)]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+        {[
+          {
+            icon: '🔬',
+            title: 'Research',
+            body: 'We tackle real problems — from gut health to environmental remediation — using the tools of modern molecular biology. Every project is hypothesis-driven and experimentally validated.',
+          },
+          {
+            icon: '🤝',
+            title: 'Collaboration',
+            body: 'Synthetic biology is cross-disciplinary by nature. Our team brings together students from engineering, science, design, and social sciences — working together across every aspect of the project.',
+          },
+          {
+            icon: '🌍',
+            title: 'Impact',
+            body: 'We don\'t just build in the lab. Human Practices, stakeholder engagement, and responsible innovation are central to how we work — because science only matters if it reaches the world.',
+          },
+        ].map((card) => (
+          <div class="js-fade-in flex flex-col gap-4 p-6 rounded-2xl border border-[var(--border)] bg-[var(--bg)]">
+            <span class="text-4xl">{card.icon}</span>
+            <h3 class="font-sans font-bold text-xl text-[var(--text-primary)]">{card.title}</h3>
+            <p class="text-[var(--text-secondary)] leading-relaxed text-sm">{card.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+
+  <!-- What is iGEM -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+      <div class="js-fade-in">
+        <span class="font-mono text-xs text-green-400 tracking-widest uppercase mb-3 block">The Competition</span>
+        <h2 class="font-sans font-bold text-4xl text-[var(--text-primary)] mb-6 leading-tight">
+          What is iGEM?
+        </h2>
+        <div class="flex flex-col gap-4 text-[var(--text-secondary)] leading-relaxed">
+          <p>
+            The <strong class="text-[var(--text-primary)]">International Genetically Engineered Machine (iGEM) Foundation</strong> is an independent non-profit organisation dedicated to education and competition in synthetic biology.
+          </p>
+          <p>
+            Each year, university teams from around the world spend months designing and building biological systems using standardised genetic parts. They present their work at the <strong class="text-[var(--text-primary)]">Grand Jamboree</strong> — a multi-day global conference where projects are judged on scientific rigour, human practices, and real-world potential.
+          </p>
+          <p>
+            Teams are evaluated across categories including Wet Lab, Dry Lab, Human Practices, and Hardware — making iGEM one of the few competitions that rewards holistic, responsible science.
+          </p>
+        </div>
+        <a
+          href="https://igem.org"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 mt-6 font-sans font-semibold text-teal-400 hover:text-teal-500 transition-colors group"
+        >
+          Visit igem.org
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+          </svg>
+        </a>
+      </div>
+
+      <!-- Quick facts -->
+      <div class="js-fade-in grid grid-cols-2 gap-4">
+        {[
+          { value: '400+', label: 'Teams worldwide' },
+          { value: '6000+', label: 'Student participants' },
+          { value: '40+', label: 'Countries represented' },
+          { value: '2003', label: 'Founded at MIT' },
+        ].map((fact) => (
+          <div class="p-6 rounded-2xl border border-[var(--border)] bg-[var(--bg-card)] text-center">
+            <div class="font-mono text-3xl font-bold text-teal-400 mb-1">{fact.value}</div>
+            <div class="text-sm text-[var(--text-secondary)] font-sans">{fact.label}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+
+  <!-- History timeline -->
+  <section class="bg-[var(--bg-card)] border-t border-[var(--border)]">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
+      <div class="js-fade-in text-center mb-14">
+        <span class="font-mono text-xs text-orange-400 tracking-widest uppercase mb-3 block">Since 2010</span>
+        <h2 class="font-sans font-bold text-4xl text-[var(--text-primary)]">IIT Delhi at iGEM</h2>
+      </div>
+
+      <div class="relative">
+        <!-- Vertical line -->
+        <div class="absolute left-[72px] top-0 bottom-0 w-px bg-[var(--border)] hidden sm:block"></div>
+
+        <div class="flex flex-col gap-6">
+          {history.slice().reverse().map((entry) => (
+            <div class="js-fade-in flex items-start gap-6 sm:gap-8">
+              <!-- Year -->
+              <div class="shrink-0 w-16 text-right">
+                <span class="font-mono text-sm font-bold text-[var(--text-secondary)]">{entry.year}</span>
+              </div>
+
+              <!-- Dot -->
+              <div class="shrink-0 relative z-10 mt-1 hidden sm:block">
+                <div class:list={[
+                  'w-3 h-3 rounded-full border-2',
+                  entry.medal === 'gold'   ? 'bg-yellow-400 border-yellow-400' :
+                  entry.medal === 'silver' ? 'bg-slate-300  border-slate-300'  :
+                  entry.medal === 'bronze' ? 'bg-orange-400 border-orange-400' :
+                  entry.year === 2025      ? 'bg-teal-400   border-teal-400'   :
+                                             'bg-[var(--border)] border-[var(--border)]',
+                ]}></div>
+              </div>
+
+              <!-- Content -->
+              <div class="flex-1 pb-6 border-b border-[var(--border)] last:border-0">
+                <div class="flex flex-wrap items-center gap-2 mb-1">
+                  <h3 class="font-sans font-semibold text-[var(--text-primary)]">{entry.title}</h3>
+                  {entry.year === 2025 && (
+                    <span class="font-mono text-xs px-2 py-0.5 rounded-full bg-teal-400/10 text-teal-400">Paris Grand Jamboree</span>
+                  )}
+                  {entry.medal !== 'none' && (
+                    <span class:list={['font-mono text-xs px-2 py-0.5 rounded-full', medalColors[entry.medal]]}>
+                      {medalLabels[entry.medal]}
+                    </span>
+                  )}
+                </div>
+                <p class="text-sm text-[var(--text-secondary)]">{entry.sector}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="mt-10 text-center js-fade-in">
+        <a
+          href="/past-projects"
+          class="inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-[var(--border)] text-[var(--text-primary)] font-sans font-semibold hover:border-teal-400 hover:text-teal-400 transition-colors group"
+        >
+          View all past projects
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- HP teaser -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="js-fade-in rounded-3xl border border-teal-400/20 bg-gradient-to-br from-teal-400/10 via-[var(--bg-card)] to-green-400/10 p-10 sm:p-14 text-center">
+      <span class="font-mono text-xs text-teal-400 tracking-widest uppercase mb-4 block">Human Practices · 2025</span>
+      <h2 class="font-sans font-bold text-3xl text-[var(--text-primary)] mb-4">Outreach & Community Engagement</h2>
+      <p class="text-[var(--text-secondary)] max-w-2xl mx-auto mb-8 leading-relaxed">
+        Science doesn't end at the bench. In 2025 we ran surveys, taught students, visited schools, and shared synthetic biology with hundreds of people across India.
+      </p>
+      <a
+        href="/human-practices"
+        class="inline-block px-8 py-4 rounded-lg bg-gradient-to-r from-teal-400 to-green-400 text-bio-950 font-sans font-bold hover:shadow-xl hover:shadow-teal-400/25 hover:-translate-y-0.5 transition-all"
+      >
+        View Human Practices
+      </a>
+    </div>
+  </section>
+
+</BaseLayout>
+
+<script>
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('animate-fade-in-up');
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.1 }
+  );
+  document.querySelectorAll('.js-fade-in').forEach((el) => observer.observe(el));
+</script>

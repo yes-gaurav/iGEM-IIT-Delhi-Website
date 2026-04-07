@@ -1,0 +1,257 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const activities = [
+  {
+    id: 'dogra-hall',
+    tag: 'Outreach · 600+ students',
+    tagColor: 'text-orange-400 bg-orange-400/10',
+    borderHover: 'hover:border-orange-400/40',
+    title: 'Dogra Hall Explores: The Super World of Microorganisms',
+    body: 'A large-scale outreach event hosted at IIT Delhi\'s Dogra Hall for 600+ school students from across Delhi. Prof. Preeti Srivastava delivered an engaging talk on the fascinating world of microorganisms, followed by hands-on demonstrations. The event sparked curiosity and made microbiology accessible to young learners from diverse backgrounds.',
+    images: [
+      { src: '/images/outreach/dogra-hall-talk.png', alt: 'Prof. Preeti Srivastava speaking to 600+ students at Dogra Hall' },
+    ],
+  },
+  {
+    id: 'japanese-visit',
+    tag: 'International Collaboration',
+    tagColor: 'text-green-400 bg-green-400/10',
+    borderHover: 'hover:border-green-400/40',
+    title: 'Japanese School Students Visit',
+    body: 'We hosted a group of visiting Japanese school students at our IIT Delhi laboratory. The visit included live demonstrations of emulsification and cell lysis assays — giving students a direct experience of biological experimentation. It was a cross-cultural exchange that bridged two scientific communities through hands-on science.',
+    images: [
+      { src: '/images/outreach/japanese-school-classroom.png', alt: 'Japanese school students during classroom demo' },
+      { src: '/images/outreach/lab-visit-students.png', alt: 'Students visiting the iGEM lab at IIT Delhi' },
+    ],
+  },
+  {
+    id: 'microbiology-day',
+    tag: 'Campus Events',
+    tagColor: 'text-teal-400 bg-teal-400/10',
+    borderHover: 'hover:border-teal-400/40',
+    title: 'International Microbiology Day',
+    body: 'On International Microbiology Day we organised two back-to-back campus events. The Microbe Innovation Ideathon challenged college students to pitch creative solutions using microbes for real-world problems, with prizes for the top three teams. Design Your Microbes invited Class 10–12 students to imagine and illustrate their own engineered microbe with a prize pool of ₹15K. Both events were open to all and drove genuine excitement around synthetic biology.',
+    images: [
+      { src: '/images/outreach/microbe-ideathon-poster.png', alt: 'Microbe Innovation Ideathon poster — International Microorganism Day' },
+      { src: '/images/outreach/design-your-microbes-poster.png', alt: 'Design Your Microbes contest poster' },
+    ],
+  },
+  {
+    id: 'aiim',
+    tag: 'Conference · July 2025',
+    tagColor: 'text-yellow-500 bg-yellow-400/10',
+    borderHover: 'hover:border-yellow-400/40',
+    title: 'AIIM 2025 — ICT Mumbai',
+    body: 'The team presented EnzyCaps at the Annual International Institute of Microbiology (AIIM) 2025 conference held at ICT Mumbai (July 25–27). This was a key moment for stakeholder engagement — we received feedback from microbiologists, industry experts, and researchers that shaped our understanding of real-world deployment challenges and opportunities for biomanufactured enzyme supplements.',
+    images: [
+      { src: '/images/outreach/aiim-booth.png', alt: 'EnzyCaps poster display at AIIM 2025' },
+      { src: '/images/outreach/aiim-poster.png', alt: 'Team members with the EnzyCaps poster at AIIM 2025' },
+      { src: '/images/outreach/aiim-crowd.png', alt: 'Visitors engaging with the EnzyCaps exhibit' },
+    ],
+  },
+  {
+    id: 'stakeholder',
+    tag: 'Stakeholder Engagement',
+    tagColor: 'text-purple-400 bg-purple-400/10',
+    borderHover: 'hover:border-purple-400/40',
+    title: 'Expert & Stakeholder Meetings',
+    body: 'Throughout the year we met with domain experts including medical professionals, nutritionists, and industry researchers to gather informed perspectives on digestive health challenges. These conversations directly shaped the direction of EnzyCaps — from enzyme selection to the probiotic delivery strategy — ensuring our solution addresses real, validated needs.',
+    images: [
+      { src: '/images/outreach/stakeholder-meeting.png', alt: 'iGEM team members in a stakeholder meeting' },
+    ],
+  },
+  {
+    id: 'pamphlet-insta',
+    tag: 'Awareness & Media',
+    tagColor: 'text-green-400 bg-green-400/10',
+    borderHover: 'hover:border-green-400/40',
+    title: 'Gut Health Pamphlet & @igem_iitd',
+    body: 'We designed and distributed a gut health awareness pamphlet across the IIT Delhi campus, explaining digestive enzyme deficiencies in accessible language. Simultaneously, our Instagram account @igem_iitd published a series of science communication posts — breaking down concepts like enzyme delivery, probiotic survival, and synthetic biology for a general audience. We also contributed to the SynBioSphere outreach blog.',
+    images: [
+      { src: '/images/outreach/gut-health-pamphlet.png', alt: 'Gut health pamphlet distributed on campus' },
+      { src: '/images/outreach/insta-bacteria-heal.png', alt: 'Instagram post: Can bacteria heal you from the inside?' },
+      { src: '/images/outreach/insta-probiotics-gut.png', alt: 'Instagram post: Not all probiotics make it to the gut' },
+      { src: '/images/outreach/insta-bacteria-glows.png', alt: 'Instagram post: This bacteria glows in the dark' },
+      { src: '/images/outreach/insta-vitamin-factory.png', alt: 'Instagram post: You have a vitamin factory inside you' },
+    ],
+  },
+];
+---
+
+<BaseLayout title="Human Practices" description="iGEM IIT Delhi 2025 — outreach, education, and stakeholder engagement activities that shaped EnzyCaps and connected synthetic biology with the world.">
+
+  <!-- Hero -->
+  <section class="relative py-24 px-4 text-center overflow-hidden">
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
+      <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[40rem] h-[20rem] rounded-full bg-teal-400/10 blur-3xl"></div>
+    </div>
+    <div class="animate-fade-in-up max-w-3xl mx-auto">
+      <span class="font-mono text-xs text-teal-400 tracking-widest uppercase mb-4 block">iGEM IIT Delhi · 2025</span>
+      <h1 class="font-sans font-bold text-5xl sm:text-6xl text-[var(--text-primary)] mb-6 leading-tight">
+        Human Practices
+      </h1>
+      <p class="text-lg text-[var(--text-secondary)] leading-relaxed max-w-2xl mx-auto">
+        Science only matters if it reaches the world. Every activity here — every survey, event, and conversation — shaped what EnzyCaps became and why it matters.
+      </p>
+    </div>
+
+    <!-- Stats row -->
+    <div class="mt-12 flex flex-wrap justify-center gap-10 animate-fade-in-up">
+      {[
+        { value: '600+', label: 'Students reached' },
+        { value: '240+', label: 'Survey responses' },
+        { value: '6',    label: 'Outreach activities' },
+        { value: '2',    label: 'Conferences' },
+      ].map(s => (
+        <div class="flex flex-col items-center">
+          <span class="font-mono font-bold text-4xl text-teal-400">{s.value}</span>
+          <span class="text-sm text-[var(--text-secondary)] mt-1">{s.label}</span>
+        </div>
+      ))}
+    </div>
+  </section>
+
+
+  <!-- iDEAS -->
+  <section class="bg-[var(--bg-card)] border-y border-[var(--border)]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div class="js-fade-in max-w-3xl mx-auto text-center">
+        <span class="font-mono text-xs text-teal-400 bg-teal-400/10 px-3 py-1 rounded-full mb-4 inline-block">Education Program</span>
+        <h2 class="font-sans font-bold text-3xl text-[var(--text-primary)] mb-4">iDEAS — SynBio Summer Program</h2>
+        <p class="text-[var(--text-secondary)] leading-relaxed">
+          A 4-week intensive program we ran to introduce IIT Delhi students to synthetic biology — covering iGEM project design, molecular biology fundamentals, and hands-on experimental thinking. iDEAS is how we build the next generation of SynBio thinkers on campus, giving motivated students a structured path to join the team or pursue independent research.
+        </p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Activities with photos -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 flex flex-col gap-24">
+
+    {activities.map((act, i) => (
+      <div class={`js-fade-in grid grid-cols-1 lg:grid-cols-2 gap-12 items-center ${i % 2 === 1 ? 'lg:grid-flow-dense' : ''}`}>
+
+        <!-- Text side -->
+        <div class={i % 2 === 1 ? 'lg:col-start-2' : ''}>
+          <span class={`font-mono text-xs px-2.5 py-1 rounded-full mb-4 inline-block ${act.tagColor}`}>{act.tag}</span>
+          <h2 class="font-sans font-bold text-3xl text-[var(--text-primary)] mb-4 leading-tight">{act.title}</h2>
+          <p class="text-[var(--text-secondary)] leading-relaxed">{act.body}</p>
+        </div>
+
+        <!-- Image side -->
+        <div class={`flex flex-col gap-4 ${i % 2 === 1 ? 'lg:col-start-1 lg:row-start-1' : ''}`}>
+          {act.images.length === 1 ? (
+            <div class="rounded-2xl overflow-hidden border border-[var(--border)]">
+              <img
+                src={act.images[0].src}
+                alt={act.images[0].alt}
+                class="w-full h-64 sm:h-80 object-cover"
+                loading="lazy"
+              />
+            </div>
+          ) : act.images.length === 2 ? (
+            <div class="grid grid-cols-2 gap-4">
+              {act.images.map(img => (
+                <div class="rounded-2xl overflow-hidden border border-[var(--border)]">
+                  <img src={img.src} alt={img.alt} class="w-full h-48 object-cover" loading="lazy" />
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div class="grid grid-cols-2 gap-3">
+              {act.images.map((img, idx) => (
+                <div class={`rounded-2xl overflow-hidden border border-[var(--border)] ${idx === 0 && act.images.length % 2 !== 0 ? 'col-span-2' : ''}`}>
+                  <img src={img.src} alt={img.alt} class="w-full h-40 object-cover" loading="lazy" />
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+
+      </div>
+    ))}
+
+  </section>
+
+
+  <!-- Surveys -->
+  <section class="bg-[var(--bg-card)] border-y border-[var(--border)]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+      <div class="js-fade-in text-center mb-12">
+        <span class="font-mono text-xs text-orange-400 tracking-widest uppercase mb-3 block">Evidence-Driven Design</span>
+        <h2 class="font-sans font-bold text-4xl text-[var(--text-primary)]">Our Surveys</h2>
+        <p class="text-[var(--text-secondary)] mt-4 max-w-xl mx-auto leading-relaxed">
+          Both surveys directly shaped project decisions — from which enzymes to target, to how we communicate our solution to the public.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+        <div class="js-fade-in p-8 rounded-2xl border border-teal-400/20 bg-teal-400/5 flex flex-col gap-4">
+          <div class="flex items-center gap-3">
+            <span class="font-mono font-bold text-4xl text-teal-400">100+</span>
+            <div>
+              <div class="font-sans font-semibold text-[var(--text-primary)]">Survey 1</div>
+              <div class="text-xs text-[var(--text-secondary)] font-mono">Biomanufacturing awareness</div>
+            </div>
+          </div>
+          <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
+            Assessed public awareness and acceptance of biomanufactured products. Results showed <strong class="text-teal-400">92% were aware</strong> of biomanufactured products, and <strong class="text-teal-400">78% expressed willingness</strong> to use biomanufactured digestive supplements — validating our market approach.
+          </p>
+        </div>
+
+        <div class="js-fade-in p-8 rounded-2xl border border-orange-400/20 bg-orange-400/5 flex flex-col gap-4">
+          <div class="flex items-center gap-3">
+            <span class="font-mono font-bold text-4xl text-orange-400">140+</span>
+            <div>
+              <div class="font-sans font-semibold text-[var(--text-primary)]">Survey 2</div>
+              <div class="text-xs text-[var(--text-secondary)] font-mono">Digestive wellness</div>
+            </div>
+          </div>
+          <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
+            Mapped the prevalence and impact of digestive health issues. Found that <strong class="text-orange-400">66% experience digestive discomfort</strong> weekly or monthly — confirming the genuine unmet need that EnzyCaps is designed to address.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- CTA -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
+    <div class="js-fade-in rounded-3xl border border-teal-400/20 bg-gradient-to-br from-teal-400/10 via-[var(--bg-card)] to-green-400/10 p-10 sm:p-16 text-center">
+      <span class="font-mono text-xs text-teal-400 tracking-widest uppercase mb-4 block">Full Documentation</span>
+      <h2 class="font-sans font-bold text-3xl text-[var(--text-primary)] mb-4">
+        See the Complete HP Wiki
+      </h2>
+      <p class="text-[var(--text-secondary)] max-w-xl mx-auto mb-8 leading-relaxed">
+        Every stakeholder interview, survey result, and integrated practice decision is documented on our official iGEM 2025 wiki.
+      </p>
+      <a
+        href="https://2025.igem.wiki/iit-d/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-block px-8 py-4 rounded-lg bg-gradient-to-r from-teal-400 to-green-400 text-bio-950 font-sans font-bold hover:shadow-xl hover:shadow-teal-400/25 hover:-translate-y-0.5 transition-all"
+      >
+        Visit 2025.igem.wiki/iit-d
+      </a>
+    </div>
+  </section>
+
+</BaseLayout>
+
+<script>
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('animate-fade-in-up');
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.1 }
+  );
+  document.querySelectorAll('.js-fade-in').forEach((el) => observer.observe(el));
+</script>
